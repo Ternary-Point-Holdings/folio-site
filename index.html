@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio: notes that teach you back</title>
+  <meta name="description" content="Folio is a handwriting notebook for tablets with a small owl tutor inside. Work a problem with your pen and the owl marks your working on the page, like a teacher. Invite-only private beta.">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Folio: notes that teach you back">
+  <meta property="og:description" content="A handwriting notebook with a small owl tutor that marks your working on the page and coaches instead of handing over the answer. Invite-only private beta.">
+  <meta property="og:site_name" content="Folio">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared drawing bit: a slight wobble so lines look drawn by hand -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Home">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span data-name>Folio</span>
+      </a>
+      <span class="chip">Private beta</span>
+      <a class="pill pill-primary pill-small header-cta" href="#invite" data-invite><span class="long">Request an invite</span><span class="short">Get an invite</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero ruled" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Invite only, for now</p>
+          <h1 id="hero-title">Notes that teach you&nbsp;<span class="underlined">back.</span></h1>
+          <p class="lead"><span data-name>Folio</span> is a handwriting notebook for tablets with a small owl tutor inside. Work a problem with your pen and the owl reads your working, marks it on the page the way a teacher would, and helps you find the slip yourself.</p>
+          <div class="actions">
+            <a class="pill pill-primary" href="#invite" data-invite>Request an invite</a>
+            <a class="text-link" href="#how">See how it works</a>
+          </div>
+          <p class="fine">Android tablets first. iPad on the way.</p>
+        </div>
+
+        <figure class="hero-owl" aria-label="The owl tutor, saying: Nearly there. Check line three again.">
+          <p class="owl-says hand" aria-hidden="true">Nearly there.<br>Check line three again.</p>
+          <svg id="owl" class="owl" viewBox="0 0 220 250" role="img" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="owl-body-clip">
+                <path d="M66 70 C62 56 60 44 64 32 C74 40 82 46 88 50 C102 46 118 46 132 50 C138 46 146 40 156 32 C160 44 158 56 154 70 C170 88 176 112 174 140 C172 182 148 212 110 212 C72 212 48 182 46 140 C44 112 50 88 66 70 Z"/>
+              </clipPath>
+            </defs>
+            <ellipse class="owl-shadow" cx="110" cy="232" rx="58" ry="7"/>
+            <!-- sparks -->
+            <g class="owl-sparks" filter="url(#wobble)">
+              <path d="M170 30 l8 -12"/><path d="M180 44 l13 -5"/><path d="M160 22 l1 -13"/>
+            </g>
+            <g filter="url(#wobble)">
+              <!-- body -->
+              <path class="owl-fill" d="M66 70 C62 56 60 44 64 32 C74 40 82 46 88 50 C102 46 118 46 132 50 C138 46 146 40 156 32 C160 44 158 56 154 70 C170 88 176 112 174 140 C172 182 148 212 110 212 C72 212 48 182 46 140 C44 112 50 88 66 70 Z"/>
+              <!-- crown -->
+              <g clip-path="url(#owl-body-clip)">
+                <rect class="owl-crown" x="30" y="20" width="160" height="88"/>
+              </g>
+              <!-- wings -->
+              <path class="owl-wing" d="M52 128 C40 148 44 178 66 192 C72 172 72 148 64 130 Z"/>
+              <path class="owl-wing" d="M168 128 C180 148 176 178 154 192 C148 172 148 148 156 130 Z"/>
+              <!-- belly marks -->
+              <g class="owl-marks">
+                <path d="M96 160 l5 6 l5 -6"/><path d="M114 160 l5 6 l5 -6"/><path d="M105 176 l5 6 l5 -6"/>
+              </g>
+              <!-- face mask -->
+              <path class="owl-face" d="M110 84 C100 70 80 66 68 76 C54 88 56 112 70 122 C82 130 98 128 110 118 C122 128 138 130 150 122 C164 112 166 88 152 76 C140 66 120 70 110 84 Z"/>
+              <!-- outline drawn last so it sits on top -->
+              <path class="owl-line" d="M66 70 C62 56 60 44 64 32 C74 40 82 46 88 50 C102 46 118 46 132 50 C138 46 146 40 156 32 C160 44 158 56 154 70 C170 88 176 112 174 140 C172 182 148 212 110 212 C72 212 48 182 46 140 C44 112 50 88 66 70 Z"/>
+              <!-- feet -->
+              <g class="owl-feet"><path d="M94 212 l-5 10"/><path d="M99 213 l0 11"/><path d="M121 213 l0 11"/><path d="M126 212 l5 10"/></g>
+              <!-- beak -->
+              <path class="owl-beak" d="M103 116 L117 116 L110 129 Z"/>
+            </g>
+            <!-- eyes (kept off the wobble filter so the glint stays crisp) -->
+            <g class="eye" data-cx="86" data-cy="100">
+              <circle class="eye-ring" cx="86" cy="100" r="18"/>
+              <g class="eye-inner">
+                <g class="pupil">
+                  <circle class="pupil-dot" cx="86" cy="101" r="9.5"/>
+                  <circle class="glint" cx="89.5" cy="97" r="3.2"/>
+                </g>
+              </g>
+            </g>
+            <g class="eye" data-cx="134" data-cy="100">
+              <circle class="eye-ring" cx="134" cy="100" r="18"/>
+              <g class="eye-inner">
+                <g class="pupil">
+                  <circle class="pupil-dot" cx="134" cy="101" r="9.5"/>
+                  <circle class="glint" cx="137.5" cy="97" r="3.2"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Work it out by hand.<br>Get marked like you would by a teacher.</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <svg class="illo" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+              <g class="rules"><path d="M0 46 H300"/><path d="M0 86 H300"/><path d="M0 126 H300"/></g>
+              <g class="ink" filter="url(#wobble)">
+                <path d="M14 40 c1.9 -17.2 6.3 -17.2 4.4 -3.4 s-2.5 4.3 3.1 3.4 c1.9 -16.1 6.5 -16.1 4.5 -3.2 s-2.6 4.0 3.2 3.2 c1.6 -8.6 5.3 -8.6 3.7 -1.7 s-2.1 2.2 2.6 1.7 c1.6 -9.6 5.5 -9.6 3.8 -1.9 s-2.2 2.4 2.7 1.9 c2.2 -20.2 7.3 -20.2 5.1 -4.0 s-2.9 5.1 3.7 4.0 M62 40 c2.5 -9.3 8.3 -9.3 5.8 -1.9 s-3.3 2.3 4.1 1.9 M82 40 c1.7 -12.8 5.8 -12.8 4.1 -2.6 s-2.3 3.2 2.9 2.6 c2.2 -11.2 7.3 -11.2 5.1 -2.2 s-2.9 2.8 3.7 2.2 c2.3 -9.7 7.8 -9.7 5.5 -1.9 s-3.1 2.4 3.9 1.9 c2.6 -13.1 8.5 -13.1 6.0 -2.6 s-3.4 3.3 4.3 2.6 c1.6 -18.9 5.5 -18.9 3.8 -3.8 s-2.2 4.7 2.7 3.8 c1.5 -12.7 5.2 -12.7 3.6 -2.5 s-2.1 3.2 2.6 2.5 c2.6 -10.2 8.5 -10.2 6.0 -2.0 s-3.4 2.5 4.3 2.0 c2.2 -11.2 7.3 -11.2 5.1 -2.2 s-2.9 2.8 3.7 2.2 M162 40 c2.3 -15.0 7.6 -15.0 5.3 -3.0 s-3.0 3.7 3.8 3.0"/>
+                <path d="M14 80 c1.7 -9.7 5.5 -9.7 3.9 -1.9 s-2.2 2.4 2.8 1.9 c1.6 -11.1 5.3 -11.1 3.7 -2.2 s-2.1 2.8 2.7 2.2 c2.5 -14.0 8.3 -14.0 5.8 -2.8 s-3.3 3.5 4.1 2.8 c1.9 -20.9 6.4 -20.9 4.5 -4.2 s-2.6 5.2 3.2 4.2 c1.8 -9.6 5.9 -9.6 4.1 -1.9 s-2.4 2.4 3.0 1.9 c1.8 -8.0 6.1 -8.0 4.2 -1.6 s-2.4 2.0 3.0 1.6 c2.2 -14.7 7.3 -14.7 5.1 -2.9 s-2.9 3.7 3.6 2.9 M81 80 c2.4 -14.1 8.1 -14.1 5.7 -2.8 s-3.2 3.5 4.1 2.8 c2.0 -15.0 6.6 -15.0 4.6 -3.0 s-2.6 3.7 3.3 3.0 c1.8 -15.1 5.8 -15.1 4.1 -3.0 s-2.3 3.8 2.9 3.0 c1.7 -18.2 5.6 -18.2 3.9 -3.6 s-2.2 4.6 2.8 3.6 c2.2 -9.0 7.5 -9.0 5.2 -1.8 s-3.0 2.3 3.7 1.8 c1.9 -8.9 6.5 -8.9 4.5 -1.8 s-2.6 2.2 3.2 1.8"/>
+                <path d="M14 120 c1.9 -15.9 6.4 -15.9 4.5 -3.2 s-2.5 4.0 3.2 3.2 M34 120 c1.5 -11.7 5.1 -11.7 3.6 -2.3 s-2.0 2.9 2.6 2.3 c2.3 -18.9 7.8 -18.9 5.4 -3.8 s-3.1 4.7 3.9 3.8 c2.1 -22.7 7.1 -22.7 5.0 -4.5 s-2.9 5.7 3.6 4.5 c2.7 -14.0 8.9 -14.0 6.3 -2.8 s-3.6 3.5 4.5 2.8 c2.4 -9.6 8.0 -9.6 5.6 -1.9 s-3.2 2.4 4.0 1.9 c1.5 -8.2 5.1 -8.2 3.6 -1.6 s-2.0 2.0 2.6 1.6 c2.3 -14.7 7.8 -14.7 5.4 -2.9 s-3.1 3.7 3.9 2.9 c2.7 -21.6 9.0 -21.6 6.3 -4.3 s-3.6 5.4 4.5 4.3 c1.7 -9.4 5.8 -9.4 4.1 -1.9 s-2.3 2.4 2.9 1.9 c2.5 -11.4 8.4 -11.4 5.9 -2.3 s-3.3 2.8 4.2 2.3 c1.6 -12.6 5.3 -12.6 3.7 -2.5 s-2.1 3.2 2.7 2.5 M141 120 c1.9 -13.6 6.3 -13.6 4.4 -2.7 s-2.5 3.4 3.2 2.7 c2.0 -21.1 6.6 -21.1 4.6 -4.2 s-2.6 5.3 3.3 4.2 c1.7 -23.6 5.6 -23.6 3.9 -4.7 s-2.2 5.9 2.8 4.7 c2.7 -12.6 8.9 -12.6 6.2 -2.5 s-3.6 3.2 4.5 2.5"/>
+              </g>
+              <g class="pen" filter="url(#wobble)">
+                <path d="M226 104 L262 40 L274 47 L238 111 L224 118 Z"/>
+                <path d="M224 118 L228 108"/>
+              </g>
+            </svg>
+            <span class="step-num">1</span>
+            <h3>Write it by hand</h3>
+            <p>Take notes and work problems with your pen, the way you would on paper. There is nothing to type and no box to fill in.</p>
+          </li>
+
+          <li class="step">
+            <svg class="illo" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+              <g class="rules"><path d="M0 46 H300"/><path d="M0 86 H300"/><path d="M0 126 H300"/></g>
+              <text class="hand ink-text" x="14" y="40">3(x + 4) = 21</text>
+              <text class="hand ink-text" x="14" y="80">x + 4 = 7</text>
+              <text class="hand ink-text" x="14" y="120">x = </text>
+              <text class="hand ink-text" x="64" y="120">11</text>
+              <g class="mark" filter="url(#wobble)">
+                <path d="M118 66 l7 8 l16 -20"/>
+                <path d="M58 106 C62 94 92 92 94 108 C96 124 66 128 59 118 C54 110 60 100 72 98"/>
+              </g>
+              <text class="hand nudge" x="116" y="120">check: 7 − 4?</text>
+            </svg>
+            <span class="step-num">2</span>
+            <h3>The owl marks your working</h3>
+            <p>Tap the owl and it reads what you wrote. A tick where you are right, a circle round the first slip, and a short nudge beside the line, never on top of your writing.</p>
+          </li>
+
+          <li class="step">
+            <svg class="illo" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+              <g class="ink" filter="url(#wobble)">
+                <path d="M14 136 H96 V100 H180 V64 H270"/>
+              </g>
+              <text class="hand ink-text small" x="18" y="128">What’s wrong?</text>
+              <text class="hand ink-text small" x="100" y="92">One like it</text>
+              <text class="hand ink-text small" x="184" y="56">The next step</text>
+              <g class="mark" filter="url(#wobble)">
+                <circle cx="272" cy="30" r="9"/>
+                <path d="M266 30 l4 5 l8 -10"/>
+              </g>
+            </svg>
+            <span class="step-num">3</span>
+            <h3>You choose how much help</h3>
+            <p>It starts with a pointer. If that is not enough, ask what is wrong, ask to see one like it, or ask for the next step. The answer has to be earned: you write something of your own first.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow">What it does</p>
+        <h2 id="features-title">A notebook first.<br>A patient tutor when you want one.</h2>
+
+        <ul class="features">
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M10 16.5 l4 4 l8 -9"/></svg>
+            <h3>Marks your working on the page</h3>
+            <p>Ticks, circles and underlines go on the work itself. The owl’s words sit in a small note over the page, so your writing keeps its space.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27 H12 V20 H19 V13 H27"/><path d="M24 6 l3 3 l-3 3"/></svg>
+            <h3>Teaches, doesn’t tell</h3>
+            <p>Help comes a step at a time: a pointer, then what is wrong and the rule behind it, then a worked example like yours, and only then your corrected step.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.6"/></svg>
+            <h3>Remembers your weak spots</h3>
+            <p>Each mistake is filed under the kind it is. When a kind of slip keeps coming back, the owl sets practice on exactly that, and drops it once you get it right on your own.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13 H27"/><path d="M11 4 V9"/><path d="M21 4 V9"/><path d="M12 20 h8"/></svg>
+            <h3>Exam prep, with a streak and a countdown</h3>
+            <p>Give it your course and your exam date. It builds a plan topic by topic, teaches each in short steps, and picks questions from your own course to work by hand.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="9" width="19" height="14" rx="2.5"/><path d="M5 19 V8 a2 2 0 0 1 2 -2 H22"/><path d="M13 16 h9"/></svg>
+            <h3>Flashcards and quizzes from your notes</h3>
+            <p>Turn a notebook into a short summary, flashcards that come back on a schedule, or a five-question quiz to work by hand and have checked.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8 h20 a2 2 0 0 1 2 2 v11 a2 2 0 0 1 -2 2 H14 l-6 5 v-5 H6 a2 2 0 0 1 -2 -2 V10 a2 2 0 0 1 2 -2 Z"/><path d="M10 14 h12"/><path d="M10 18 h7"/></svg>
+            <h3>Talk with your notes</h3>
+            <p>Ask a question across all your notebooks and get an answer with the pages it rests on, one tap away.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="M20.5 20.5 L27 27"/><path d="M9.5 15 c1.5 -3 3 -3 3 0 s1.5 3 3 0 s1.5 -2 2 0"/></svg>
+            <h3>Search inside your handwriting</h3>
+            <p>Type a word and find the page you wrote it on, in your own hand. Words on your slides turn up too.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="15" rx="2"/><path d="M16 21 V26"/><path d="M11 27 h10"/><path d="M8 11 h8"/><path d="M8 15 h12"/></svg>
+            <h3>Slides and PDFs</h3>
+            <p>Bring in lecture slides, problem sets or past papers and write straight on them. What they say is read, so they can be searched and studied like your notes.</p>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6 v6"/><path d="M20 6 v6"/><path d="M8 12 h16 v4 a8 8 0 0 1 -16 0 Z"/><path d="M16 24 v4"/></svg>
+            <h3>Works with your ChatGPT or Claude</h3>
+            <p>Connect your own assistant to your notebooks. It can read your notes, see your weak spots, and send practice back to your tablet to work by hand.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Exam spotlight -->
+    <section class="section" id="exams" aria-labelledby="exams-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Exam prep</p>
+          <h2 id="exams-title">From a pile of course files to a plan you can follow.</h2>
+          <p class="lead">Tell it which exam, how many days away, how much time you have each day and what your lecturer said is on it. You get the exam broken into topics, a short lesson for each, questions from your own course to work by hand, and flashcards to keep it fresh.</p>
+          <ul class="ticks">
+            <li>A countdown to the day, and how far through you are</li>
+            <li>A streak that counts questions you actually worked, right or wrong</li>
+            <li>“Continue” always knows what comes next</li>
+          </ul>
+        </div>
+        <svg class="illo illo-exam" viewBox="0 0 360 280" aria-hidden="true" focusable="false">
+          <g filter="url(#wobble)">
+            <!-- flashcard behind -->
+            <g transform="rotate(8 250 150)">
+              <rect class="card" x="170" y="70" width="170" height="112" rx="12"/>
+              <path class="faint" d="M188 150 H322"/>
+            </g>
+            <!-- calendar -->
+            <rect class="card" x="30" y="50" width="190" height="190" rx="16"/>
+            <path class="cal-top" d="M30 66 a16 16 0 0 1 16 -16 H204 a16 16 0 0 1 16 16 V96 H30 Z"/>
+            <path class="line" d="M30 96 H220"/>
+            <path class="line" d="M76 36 V64"/><path class="line" d="M174 36 V64"/>
+            <!-- flame -->
+            <path class="mark" d="M262 258 c-14 -6 -16 -22 -6 -34 c0 8 4 10 7 10 c-2 -10 4 -18 10 -22 c-2 10 10 16 8 30 c-2 10 -10 16 -19 16 Z"/>
+          </g>
+          <text class="hand ink-text" x="216" y="128" transform="rotate(8 250 150)">sin x  →  ?</text>
+          <text class="hand cal-num" x="125" y="182" text-anchor="middle">9</text>
+          <text class="hand ink-text" x="125" y="218" text-anchor="middle">days to go</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Private beta -->
+    <section class="section beta ruled" id="beta" aria-labelledby="beta-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Private beta</p>
+          <h2 id="beta-title">Invite only, for now.</h2>
+          <p class="lead"><span data-name>Folio</span> is in a small private beta while we get the tutor right. It runs on Android tablets first, ideally with a pen. An iPad version is being built.</p>
+          <a class="pill pill-primary" href="#invite" data-invite>Request an invite</a>
+        </div>
+        <div>
+          <h3 class="list-title">What joining means</h3>
+          <ul class="plain-list">
+            <li><strong>You use it for real study.</strong> Your own notes, your own problem sets, on your own Android tablet (Android 10 or later).</li>
+            <li><strong>It changes often.</strong> Things will move, improve and sometimes break between versions. That is the point of a beta.</li>
+            <li><strong>We ask what you think.</strong> What helped, what got in the way, and where the owl was wrong.</li>
+            <li><strong>Invites go out by hand,</strong> a few at a time, so everyone who joins gets proper attention.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Fair questions.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is it free during the beta?</summary>
+            <p>Pricing has not been set yet. When it is, people in the beta will hear about it first.</p>
+          </details>
+          <details>
+            <summary>Which devices does it run on?</summary>
+            <p>Android tablets running Android 10 or later, and it is happiest with a stylus. It will run on an Android phone, but it is made for a tablet’s page. An iPad version is in the works.</p>
+          </details>
+          <details>
+            <summary>Does it just give me the answers?</summary>
+            <p>No. An answer handed over teaches very little. The owl points at the first slip, then, if you are still stuck, says what is wrong and names the rule, then works an example like yours. It writes out your corrected step only once you have tried something of your own, and in exam practice it does not write it at all.</p>
+          </details>
+          <details>
+            <summary>Do I need my own AI subscription?</summary>
+            <p>No. Signing in is enough for the tutor to work. Connecting your own ChatGPT or Claude is optional, for people who want their assistant to work with their notes too.</p>
+          </details>
+          <details>
+            <summary>What happens to my notes?</summary>
+            <p>You can use it without an account, and your notebooks then stay on your tablet. If you sign in, with Google or an email address, each notebook is backed up page by page shortly after you write and comes back on another device. Each person’s records are locked so only they can read them.</p>
+            <p>To check your working, the page is sent to the tutor, which is built on Claude. The kinds of mistake it remembers are listed in Settings, where you can wipe them. Any notebook can be shared out as a PDF.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="brand">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span data-name>Folio</span>
+      </div>
+      <p class="hand footer-line">Notes that teach you back.</p>
+      <nav aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#beta">Private beta</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p>Private beta. Android tablets first, iPad coming.</p>
+    </div>
+  </footer>
+
+  <!-- Invite panel: shown while INVITE_URL in script.js is empty -->
+  <dialog class="invite-panel" id="invite" aria-labelledby="invite-title">
+    <form method="dialog" class="invite-inner">
+      <button class="close" value="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+      </button>
+      <img src="favicon.svg" alt="" width="56" height="56">
+      <h2 id="invite-title">Invites are sent by hand for now</h2>
+      <p>We are letting people in a few at a time. Tell us a little about what you study and which tablet you have, and we will be in touch when there is a place.</p>
+      <div class="placeholder" role="note">
+        <span class="placeholder-label">Placeholder</span>
+        <p>Where to ask for an invite will go here.</p>
+      </div>
+      <button class="pill pill-quiet" value="close">Close</button>
+    </form>
+  </dialog>
+</body>
+</html>

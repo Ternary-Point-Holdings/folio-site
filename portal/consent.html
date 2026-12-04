@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your assistant · StudyNotebook</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236b4fcf'/%3E%3Cpath fill='%23fff' d='M13 27C13 17 17 12 20.5 10.5L26 16.5C30 15 34 15 38 16.5L43.5 10.5C47 12 51 17 51 27V36C51 46.5 42.5 53 32 53S13 46.5 13 36Z'/%3E%3Ccircle cx='24.5' cy='30.5' r='7.2' fill='%236b4fcf'/%3E%3Ccircle cx='39.5' cy='30.5' r='7.2' fill='%236b4fcf'/%3E%3Cpath fill='%23f5a524' d='M29.4 38h5.2L32 42.8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="32" fill="#6b4fcf"/>
+    <path fill="#fff" d="M13 27C13 17 17 12 20.5 10.5L26 16.5C30 15 34 15 38 16.5L43.5 10.5C47 12 51 17 51 27V36C51 46.5 42.5 53 32 53S13 46.5 13 36Z"/>
+    <circle cx="24.5" cy="30.5" r="7.2" fill="#6b4fcf"/>
+    <circle cx="39.5" cy="30.5" r="7.2" fill="#6b4fcf"/>
+    <circle cx="25.9" cy="28.9" r="2.5" fill="#fff"/>
+    <circle cx="40.9" cy="28.9" r="2.5" fill="#fff"/>
+    <path fill="#f5a524" d="M29.4 38h5.2L32 42.8z"/>
+  </symbol>
+  <symbol id="google" viewBox="0 0 48 48">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+  </symbol>
+</svg>
+
+<section class="welcome">
+  <div class="welcome-card consent" aria-live="polite">
+    <svg class="mark" aria-hidden="true"><use href="#owl"/></svg>
+    <p class="wordmark">StudyNotebook</p>
+
+    <!-- Working out what is being asked -->
+    <div id="waiting">
+      <h1>One moment</h1>
+      <p>Checking who is asking.</p>
+    </div>
+
+    <!-- Signed out: the assistant can only be connected to an account -->
+    <div id="sign-in-first" hidden>
+      <h1>Sign in to connect your assistant</h1>
+      <p>Use the same account as on your tablet. You will be asked what to allow next.</p>
+      <button id="sign-in" type="button" class="google">
+        <svg aria-hidden="true"><use href="#google"/></svg>
+        Continue with Google
+      </button>
+    </div>
+
+    <!-- The question itself -->
+    <div id="asking" hidden>
+      <h1>Let <span id="client">your assistant</span> use your StudyNotebook?</h1>
+      <p id="returns" class="fine"></p>
+
+      <div class="grants">
+        <h2>It will be able to</h2>
+        <ul class="can">
+          <li>See your name and email address</li>
+          <li>See your courses and what they cover</li>
+          <li>See what your tutor has noticed you getting wrong</li>
+          <li>See the spots you flagged and what your recent pages say</li>
+          <li>Add course material and send practice to your notebook</li>
+        </ul>
+        <h2>It will not be able to</h2>
+        <ul class="cannot">
+          <li>See your handwriting itself, only what was read from it</li>
+          <li>Delete anything, or change your account</li>
+        </ul>
+      </div>
+
+      <div class="choices">
+        <button id="deny" type="button" class="plain">Don't allow</button>
+        <button id="allow" type="button" class="filled">Allow</button>
+      </div>
+      <p id="who" class="fine"></p>
+    </div>
+
+    <!-- Nothing to decide, or it went wrong -->
+    <div id="nothing" hidden>
+      <h1 id="nothing-title">Nothing to approve</h1>
+      <p id="nothing-text">This page opens when you connect StudyNotebook to an assistant such as Claude or ChatGPT. Start from the assistant's settings.</p>
+    </div>
+
+    <p id="problem" class="error" role="alert"></p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="consent.js"></script>
+</body>
+</html>
