@@ -319,22 +319,38 @@ button.sheet-check[disabled] { opacity: .45; cursor: default; background: var(--
 .invite-inner { position: relative; padding: 36px 32px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .invite-inner h2 { font-size: 1.6rem; margin-top: 16px; max-width: none; }
 .invite-inner > p { color: var(--muted); margin-top: 12px; }
-.invite-inner .pill { margin-top: 22px; min-height: 46px; }
+.invite-inner .pill { margin-top: 22px; min-height: 50px; }
 .close {
   position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%;
   border: 0; background: transparent; cursor: pointer; display: grid; place-items: center;
 }
 .close:hover { background: var(--paper-deep); }
 .close svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.placeholder {
-  width: 100%; margin-top: 22px; padding: 16px 18px; border-radius: 14px;
-  border: 2px dashed rgba(37, 99, 235, .45); background: var(--blue-pale); text-align: left;
+.invite-form, .invite-done { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.invite-form > p, .invite-done > p { color: var(--muted); margin-top: 10px; }
+.field { width: 100%; margin: 18px 0 0; padding: 0; border: 0; text-align: left; display: block; }
+.field > span, .field legend { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.field em { font-style: normal; font-weight: 400; color: var(--muted); }
+.field input[type="email"], .field input[type="text"] {
+  width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px;
+  border: 1.5px solid var(--hair); background: #fff; color: var(--ink); font: 400 1rem var(--sans);
 }
-.placeholder-label {
-  display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--blue-deep);
+.field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.field small { display: block; margin-top: 6px; font-size: .84rem; color: var(--muted); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice label { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice span {
+  display: grid; place-items: center; min-height: 48px; border-radius: 12px;
+  border: 1.5px solid var(--hair); background: #fff; font-weight: 600; font-size: .96rem;
 }
-.placeholder p { margin-top: 4px; color: var(--navy); font-weight: 500; }
+.choice input:checked + span { border-color: var(--blue); background: var(--blue-pale); color: var(--blue-deep); }
+.choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.invite-error { width: 100%; text-align: left; color: #B42318; font-size: .92rem; margin-top: 14px; }
+.invite-form .pill { width: 100%; }
+.invite-form .pill[disabled] { opacity: .6; cursor: default; transform: none; }
+.invite-legal { margin-top: 14px; font-size: .82rem; color: var(--muted); }
 
 /* Responsive */
 @media (max-width: 960px) {

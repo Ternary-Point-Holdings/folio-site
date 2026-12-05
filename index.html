@@ -370,21 +370,43 @@
     </div>
   </footer>
 
-  <!-- Invite panel: shown while INVITE_URL in script.js is empty -->
+  <!-- Invite panel: asks for an invite; the request is saved for us to answer by hand -->
   <dialog class="invite-panel" id="invite" aria-labelledby="invite-title">
-    <form method="dialog" class="invite-inner">
-      <button class="close" value="close" aria-label="Close">
+    <div class="invite-inner">
+      <form method="dialog"><button class="close" value="close" aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
-      </button>
+      </button></form>
       <img src="favicon.svg" alt="" width="56" height="56">
-      <h2 id="invite-title">Invites are sent by hand for now</h2>
-      <p>We are letting people in a few at a time. Tell us a little about what you study and which tablet you have, and we will be in touch when there is a place.</p>
-      <div class="placeholder" role="note">
-        <span class="placeholder-label">Placeholder</span>
-        <p>Where to ask for an invite will go here.</p>
+      <form class="invite-form" id="invite-form" novalidate>
+        <h2 id="invite-title">Request an invite</h2>
+        <p>We are letting people in a few at a time, by hand.</p>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <small id="invite-email-note">We will send your invite here.</small>
+        </label>
+        <fieldset class="field">
+          <legend>Your tablet</legend>
+          <div class="choice">
+            <label><input type="radio" name="device" value="ipad" required><span>iPad</span></label>
+            <label><input type="radio" name="device" value="android"><span>Android tablet</span></label>
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>What do you study? <em>Optional</em></span>
+          <input type="text" name="studies" maxlength="200" placeholder="Engineering, second year">
+        </label>
+        <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="invite-error" id="invite-error" role="alert" hidden></p>
+        <button class="pill pill-primary" type="submit" id="invite-send">Request an invite</button>
+        <small class="invite-legal">We use this only to send your invite. See our <a href="privacy.html">privacy page</a>.</small>
+      </form>
+      <div class="invite-done" id="invite-done" hidden>
+        <h2>You’re on the list.</h2>
+        <p>We will email <strong id="invite-sent-to"></strong> when there is a place for you.</p>
+        <form method="dialog"><button class="pill pill-quiet" value="close">Close</button></form>
       </div>
-      <button class="pill pill-quiet" value="close">Close</button>
-    </form>
+    </div>
   </dialog>
 </body>
 </html>

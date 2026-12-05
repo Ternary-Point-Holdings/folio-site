@@ -10,6 +10,11 @@
 const PRODUCT_NAME = "Folio";
 const INVITE_URL = "";
 
+// Where invite requests are saved. This key is the public one that ships in the apps:
+// it can add a request and nothing else.
+const INVITES_URL = "https://emycdckaogipnoodkard.supabase.co";
+const INVITES_KEY = "sb_publishable_VWn-cECu_mM-3wndIoKqWw_u0urNHdI";
+
 (function () {
   "use strict";
 
@@ -54,6 +59,45 @@ const INVITE_URL = "";
   if (panel) {
     // Click on the dimmed backdrop closes the panel.
     panel.addEventListener("click", (e) => { if (e.target === panel) panel.close(); });
+  }
+
+  // The request is saved where only we can read it; invites are then sent by hand.
+  const form = document.getElementById("invite-form");
+  if (form) {
+    const error = document.getElementById("invite-error");
+    const send = document.getElementById("invite-send");
+    const note = document.getElementById("invite-email-note");
+    const NOTE = note.textContent;
+    function fail(text) { error.textContent = text; error.hidden = false; }
+
+    // TestFlight sends to the Apple ID's address, which is often not the everyday one.
+    form.addEventListener("change", () => {
+      note.textContent = form.device.value === "ipad" ? "Use your Apple ID email: iPad invites are sent to it." : NOTE;
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      const email = form.email.value.trim(), device = form.device.value, studies = form.studies.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail("That does not look like an email address."); form.email.focus(); return; }
+      if (!device) { fail("Choose which tablet you have."); return; }
+      const finish = () => {
+        document.getElementById("invite-sent-to").textContent = email;
+        form.hidden = true; document.getElementById("invite-done").hidden = false;
+      };
+      if (form.website.value) { finish(); return; } // filled only by programs that fill everything
+      send.disabled = true; send.textContent = "Sending…";
+      fetch(INVITES_URL + "/rest/v1/invite_requests", {
+        method: "POST",
+        headers: { apikey: INVITES_KEY, Authorization: "Bearer " + INVITES_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ email: email, device: device, studies: studies || null }),
+      }).then((reply) => {
+        // 409 means this address already asked: to them that is the same good news.
+        if (reply.ok || reply.status === 409) { finish(); return; }
+        throw new Error("HTTP " + reply.status);
+      }).catch(() => {
+        fail("That did not send. Check your connection and try again.");
+      }).finally(() => { send.disabled = false; send.textContent = "Request an invite"; });
+    });
   }
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
