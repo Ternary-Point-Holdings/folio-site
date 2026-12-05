@@ -56,9 +56,159 @@ const INVITE_URL = "";
     panel.addEventListener("click", (e) => { if (e.target === panel) panel.close(); });
   }
 
-  /* The owl ---------------------------------------------------------- */
-  const owl = document.getElementById("owl");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const owl = document.getElementById("owl");
+
+  /* The page in the hero ----------------------------------------------
+     Working is written a line at a time, the owl checks it, the student
+     fixes the slip. Each part of the drawing says at which beat it appears. */
+  const demo = document.getElementById("demo");
+  if (demo && !still.matches) {
+    const sheet = demo.closest(".sheet");
+    const check = document.getElementById("demo-check");
+    const LETTER_MS = 70;
+
+    // Written lines appear a letter at a time, so they look written and not faded in.
+    demo.querySelectorAll("text.w").forEach((line) => {
+      const letters = Array.from(line.textContent);
+      line.textContent = "";
+      letters.forEach((ch, i) => {
+        const span = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        span.textContent = ch;
+        span.style.transitionDelay = i * LETTER_MS + "ms";
+        line.appendChild(span);
+      });
+    });
+
+    const parts = Array.from(demo.querySelectorAll("[data-at]"));
+    // How long each beat lasts: 1-4 the student writes, 5 the owl marks, 6 it nudges,
+    // 7 the student fixes the slip, 8 the tick, then a pause on the finished page.
+    const LASTS = [500, 1300, 1300, 1000, 1900, 1100, 2600, 1500, 5000];
+    let beat = 0;
+
+    function show() {
+      parts.forEach((el) => el.classList.toggle("on", +el.dataset.at <= beat));
+      if (owl) owl.classList.toggle("cheer", beat >= 8);
+    }
+    function step() {
+      if (beat === 8) { // start again on a clean page
+        sheet.classList.add("clearing");
+        setTimeout(() => {
+          beat = 0; show();
+          void demo.getBoundingClientRect(); // let the empty page land before lines write again
+          sheet.classList.remove("clearing");
+          setTimeout(step, LASTS[0]);
+        }, 450);
+        return;
+      }
+      beat += 1; show();
+      // The Check button is pressed once the fourth line is down, just before the marks.
+      if (beat === 4 && check) {
+        setTimeout(() => check.classList.add("busy"), 1100);
+        setTimeout(() => check.classList.remove("busy"), 2300);
+      }
+      setTimeout(step, LASTS[beat]);
+    }
+    document.documentElement.classList.add("live");
+    show();
+    setTimeout(step, LASTS[0]);
+  }
+
+  /* Try it ------------------------------------------------------------
+     A page with a slip in it. The visitor has it checked, climbs the help
+     ladder and writes their own last line. Replies are set ones: nothing
+     is read or sent, so the visitor says what they wrote. */
+  const tryPage = document.getElementById("try-page");
+  if (tryPage) {
+    const $ = (id) => document.getElementById(id);
+    const say = $("try-say"), check = $("try-check"), ladder = $("try-ladder"), chips = $("try-chips");
+    const zone = $("try-zone"), hint = $("try-hint"), rub = $("try-clear"), reset = $("try-reset"), canvas = $("try-ink");
+    const pen = canvas.getContext("2d");
+    const FIRST = say.textContent;
+    const SAID = {
+      checked: "The second line is right. Look at the number I circled, then write your own last line underneath.",
+      wrong: "You added 4. To undo + 4, take 4 away from both sides.",
+      like: "One like it: y + 5 = 9, so y = 9 − 5 = 4.",
+      early: "Write your own try first. Then I will show you the next step.",
+      next: "The next step: x = 7 − 4. You finish it.",
+      wrote: "On a tablet I read your handwriting. Here, tell me what you wrote.",
+      right: "That’s it: x = 3. And you found it yourself.",
+      again: "Not yet. What is 7 take away 4? Rub it out and try again.",
+    };
+    let strokes = [], line = null, asked = 0, done = false;
+
+    function mark(name, on) { tryPage.querySelectorAll('[data-mark="' + name + '"]').forEach((m) => m.classList.toggle("on", on)); }
+
+    // Ink is kept as fractions of the box, so it survives the page changing size.
+    function draw() {
+      const box = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(box.width * dpr)) { canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr); }
+      pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pen.clearRect(0, 0, box.width, box.height);
+      pen.lineWidth = Math.max(2.4, box.width / 150); pen.lineCap = "round"; pen.lineJoin = "round"; pen.strokeStyle = "#1B1B1F";
+      strokes.forEach((s) => {
+        pen.beginPath();
+        s.forEach((p, i) => {
+          const x = p[0] * box.width, y = p[1] * box.height;
+          if (i === 0) { pen.moveTo(x, y); pen.lineTo(x + 0.01, y); return; }
+          const q = s[i - 1], mx = (q[0] + p[0]) / 2 * box.width, my = (q[1] + p[1]) / 2 * box.height;
+          pen.quadraticCurveTo(q[0] * box.width, q[1] * box.height, mx, my);
+        });
+        pen.stroke();
+      });
+    }
+    function at(e) {
+      const box = canvas.getBoundingClientRect();
+      return [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      if (done) return;
+      canvas.setPointerCapture(e.pointerId);
+      line = [at(e)]; strokes.push(line);
+      hint.hidden = true; clearTimeout(asked);
+      draw(); e.preventDefault();
+    });
+    canvas.addEventListener("pointermove", (e) => { if (line) { line.push(at(e)); draw(); } });
+    function lift() {
+      if (!line) return;
+      line = null; rub.hidden = false;
+      clearTimeout(asked);
+      asked = setTimeout(() => { say.textContent = SAID.wrote; ladder.hidden = true; chips.hidden = false; }, 1100);
+    }
+    canvas.addEventListener("pointerup", lift);
+    canvas.addEventListener("pointercancel", lift);
+    window.addEventListener("resize", () => { if (!zone.hidden) draw(); });
+
+    function wipe() { strokes = []; line = null; clearTimeout(asked); rub.hidden = true; hint.hidden = false; chips.hidden = true; draw(); }
+    rub.addEventListener("click", () => { wipe(); ladder.hidden = false; say.textContent = SAID.checked; });
+
+    check.classList.add("wave");
+    check.addEventListener("click", () => {
+      check.disabled = true; check.classList.remove("wave");
+      mark("check", true);
+      setTimeout(() => { say.textContent = SAID.checked; ladder.hidden = false; zone.hidden = false; reset.hidden = false; draw(); }, 900);
+    });
+    ladder.addEventListener("click", (e) => {
+      const ask = e.target.closest("[data-ask]"); if (!ask) return;
+      const what = ask.dataset.ask;
+      say.textContent = what === "next" ? (strokes.length ? SAID.next : SAID.early) : SAID[what];
+    });
+    chips.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-wrote]"); if (!chip) return;
+      chips.hidden = true;
+      if (chip.dataset.wrote === "3") {
+        done = true; rub.hidden = true; mark("done", true); say.textContent = SAID.right;
+        zone.style.borderColor = "transparent";
+      } else { say.textContent = SAID.again; ladder.hidden = false; }
+    });
+    reset.addEventListener("click", () => {
+      done = false; wipe(); mark("check", false); mark("done", false);
+      zone.hidden = true; zone.style.borderColor = ""; ladder.hidden = true; reset.hidden = true;
+      check.disabled = false; check.classList.add("wave"); say.textContent = FIRST;
+    });
+  }
+
+  /* The owl ---------------------------------------------------------- */
   if (!owl) return;
 
   // A slow, slightly irregular blink.
