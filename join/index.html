@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a course in Folio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .open-page { min-height: calc(100vh - 69px); display: flex; align-items: center; padding: 48px 0 72px; }
+    .open-card { max-width: 34rem; }
+    .open-card h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+    .open-card [hidden] { display: none; }
+    .join-code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 700; letter-spacing: 0.08em; margin: 8px 0 20px; }
+    .join-steps { padding-left: 1.2em; margin: 0 0 24px; }
+    .join-steps li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <!--
+    A classmate's link to a shared course comes here: /join?c=ABCDEFGHJK. On a tablet with Folio
+    the app opens it itself (App Links); this page is only seen without it. It tries the app's own
+    address once on Android, then says how to join and shows the code to type.
+  -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Home">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>Folio</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="open-page ruled">
+    <div class="wrap">
+      <div class="open-card">
+        <p class="eyebrow">A classmate shared a course</p>
+        <h1>Join it on your tablet.</h1>
+        <div id="ready" hidden>
+          <p class="lead">You study from the same files. Your notebooks, exam plans and mistakes stay yours, and nobody sees who else is in it.</p>
+          <p class="join-code" id="code"></p>
+          <ol class="join-steps">
+            <li>Open Folio on your tablet and sign in.</li>
+            <li>Tap the arrow beside <strong>New notebook</strong>, then <strong>Join a classmate's course</strong>.</li>
+            <li>Type the code above.</li>
+          </ol>
+          <div class="actions">
+            <a class="pill pill-primary" id="open" href="/">Open in Folio</a>
+            <a class="text-link" href="/">What is Folio?</a>
+          </div>
+        </div>
+        <p class="lead" id="broken" hidden>This link is not complete. Ask your classmate to send it again, or to read you the code.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // The same alphabet the codes are made from: no I or O.
+      var raw = (new URLSearchParams(location.search).get("c") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10}$/.test(raw)) {
+        document.getElementById("broken").hidden = false;
+        return;
+      }
+      document.getElementById("code").textContent = raw.slice(0, 5) + "-" + raw.slice(5);
+      var app = "studynotebook://join?c=" + raw;
+      document.getElementById("open").href = app;
+      document.getElementById("ready").hidden = false;
+      // Once, straight away: on a tablet with Folio this opens it; anywhere else nothing happens.
+      if (/Android/i.test(navigator.userAgent)) location.href = app;
+    })();
+  </script>
+</body>
+</html>
